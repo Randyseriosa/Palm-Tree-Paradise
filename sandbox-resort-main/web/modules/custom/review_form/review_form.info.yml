@@ -1,0 +1,5 @@
+name: 'Review Form'
+type: module
+description: 'Stores resort reviews with reCAPTCHA validation.'
+core_version_requirement: ^10
+package: Custom

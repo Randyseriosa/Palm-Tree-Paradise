@@ -1,0 +1,354 @@
+/* Reviews Page Styles - TripAdvisor/Agoda Inspired */
+:root{
+  --primary-color:#244a63; 
+  --secondary-color:#d4a017;
+  --text-dark:#2f3d4a;
+  --text-light:#6c7a86;
+}
+
+.reviews-container {
+  background-color: #f8f9fa;
+  padding: 60px 0;
+  min-height: 100vh;
+}
+
+.reviews-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.reviews-header h1 {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.reviews-stats {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin: 30px 0;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  display: block;
+}
+
+.stat-label {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+.review-card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border-left: 4px solid var(--secondary-color);
+}
+
+.review-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.reviewer-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.reviews-title {
+  color: #c29822;   /* gold example */
+}
+
+.reviewer-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.reviewer-details h4 {
+  margin: 0;
+  color: var(--text-dark);
+  font-size: 1.1rem;
+}
+
+.review-date {
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+.star-rating {
+  display: flex;
+  gap: 2px;
+}
+
+.star {
+  color: #ffd700;
+  font-size: 1.2rem;
+}
+
+.star.empty {
+  color: #e0e0e0;
+}
+
+.review-comment {
+  line-height: 1.6;
+  color: var(--text-dark);
+  margin-top: 15px;
+  font-style: italic;
+}
+
+.review-comment::before {
+  content: '"';
+  font-size: 2rem;
+  color: var(--secondary-color);
+  line-height: 1;
+  float: left;
+  margin: -5px 5px 0 0;
+}
+
+.review-comment::after {
+  content: '"';
+  font-size: 2rem;
+  color: var(--secondary-color);
+  line-height: 1;
+}
+
+/* Review Submission Section */
+.review-submission {
+  text-align: center;
+  background: white;
+  padding: 50px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin: 50px 0;
+}
+
+.review-submission h3 {
+  color: var(--primary-color);
+  margin-bottom: 20px;
+}
+
+.review-submission p {
+  color: var(--text-light);
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+}
+
+/* Review Form Styles */
+.review-form {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.review-form h2 {
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.star-rating-input {
+  display: flex;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.star-input {
+  font-size: 2rem;
+  color: #e0e0e0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.star-input:hover,
+.star-input.active {
+  color: #ffd700;
+}
+
+.star-input.hover {
+  color: #ffd700;
+}
+
+.recaptcha-container {
+  margin: 25px 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* Load More Button */
+.load-more-reviews {
+  text-align: center;
+  margin-top: 40px;
+}
+
+/* Success Animation */
+.success-checkmark {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: block;
+  stroke-width: 2;
+  stroke: #28a745;
+  stroke-miterlimit: 10;
+  margin: 10% auto;
+  box-shadow: inset 0px 0px 0px #28a745;
+  animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+}
+
+.success-checkmark__circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-width: 2;
+  stroke-miterlimit: 10;
+  stroke: #28a745;
+  fill: none;
+  animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.success-checkmark__check {
+  transform-origin: 50% 50%;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+}
+
+@keyframes stroke {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes scale {
+  0%, 100% {
+    transform: none;
+  }
+  50% {
+    transform: scale3d(1.1, 1.1, 1);
+  }
+}
+
+@keyframes fill {
+  100% {
+    box-shadow: inset 0px 0px 0px 30px #28a745;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .reviews-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .review-card {
+    padding: 20px;
+  }
+  
+  .reviews-stats {
+    gap: 20px;
+  }
+  
+  .stat-number {
+    font-size: 2rem;
+  }
+  
+  .review-form,
+  .review-submission {
+    padding: 25px;
+    margin: 30px 15px;
+  }
+  
+  .reviewer-info {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+  
+  .review-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  
+  .star-rating-input {
+    justify-content: center;
+  }
+}
+
+/* Container + typographic harmony */
+.reviews-hero .stat-item .h1 { letter-spacing: .5px; }
+.reviews-stats .stat-item { text-align:center; }
+
+/* Card look: rounded, subtle shadow, accent at left */
+.review-card { border-radius: 1rem; position: relative; background: #fff; }
+.review-card .review-accent {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+  border-top-left-radius: 1rem;
+  border-bottom-left-radius: 1rem;
+  background: linear-gradient(180deg, #d4af37, #c29822);
+}
+
+/* Avatar with initials */
+.avatar-initials {
+  width: 48px; height: 48px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #e9ecef; color: #2d3640; font-weight: 700;
+  border: 2px solid #d4af37;
+}
+
+/* Gold quote mark + comfy reading width */
+.text-gold { color: #c29822; }
+.review-text { font-style: italic; color: #394a5b; }
+
+/* Stars are simple unicode stars; Bootstrap's text-warning gives the color */
+#load-more-reviews { border-radius: .75rem; }
+
+/* Responsive spacing polish */
+@media (min-width: 1200px) {
+  .review-card .card-body { padding: 2rem 2.25rem; }
+}

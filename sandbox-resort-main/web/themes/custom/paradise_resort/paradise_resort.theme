@@ -1,0 +1,18 @@
+<?php
+
+use Drupal\Core\Url;
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function yourtheme_preprocess_page(array &$variables) {
+  // Only for node/16.
+  if (!empty($variables['node']) && (int) $variables['node']->id() === 16) {
+    $settings = \Drupal::service('settings');
+    $variables['recaptcha_site_key'] = $settings->get('resort_recaptcha_site_key') ?: '';
+    $variables['review_post_url'] = Url::fromRoute('resort_reviews.submit')->toString();
+
+    // CSRF token for our POST endpoint (simple protection).
+    $variables['review_form_token'] = \Drupal::service('csrf_token')->get('resort_reviews');
+  }
+}

@@ -1,0 +1,15 @@
+review_form.submit:
+  path: '/reviews/submit'
+  defaults:
+    _form: '\Drupal\review_form\Form\ReviewSubmitForm'
+    _title: 'Share Your Experience'
+  requirements:
+    _permission: 'access content'
+
+review_form.thankyou:
+  path: '/reviews/thank-you'
+  defaults:
+    _controller: '\Drupal\review_form\Controller\ThankYouController::build'
+    _title: 'Thank You'
+  requirements:
+    _permission: 'access content'

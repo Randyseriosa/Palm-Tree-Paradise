@@ -1,0 +1,292 @@
+{{ attach_library('paradise_resort/review-form') }}
+{# ===== Inline CSS (used when inline styles are allowed) ===== #}
+<style>
+.review-form-page{--rf-bg:#f5f7fa;--rf-card:#fff;--rf-text:#212529;--rf-muted:#6c757d;--rf-primary:#0d6efd;--rf-primary-dark:#0b5ed7;--rf-border:#dee2e6;--rf-danger:#dc3545;--rf-star:#f5c518}
+.review-form-main{padding-top:2rem}
+.rf-container{max-width:860px;margin:0 auto;padding:1rem}
+.rf-card{background:var(--rf-card);border:1px solid var(--rf-border);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.06);padding:28px}
+.rf-heading{font-size:28px!important;text-align:center;margin:0 0 .25rem 0;font-weight:700}
+.rf-subtitle{text-align:center;color:var(--rf-muted);margin:0 0 1.25rem 0}
+.rf-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rf-col{display:flex;flex-direction:column}
+@media (max-width:720px){.rf-row{grid-template-columns:1fr}}
+.rf-field{margin-top:16px}
+.rf-label{display:block;font-weight:600;margin-bottom:6px}
+.rf-help{margin-top:6px;font-size:.9rem;color:var(--rf-muted)}
+.rf-input,.rf-textarea{width:100%;border:1px solid var(--rf-border);border-radius:10px;padding:10px 12px;font-size:1rem;outline:none;background:#fff;transition:border-color .15s ease,box-shadow .15s ease}
+.rf-input:focus,.rf-textarea:focus{border-color:var(--rf-primary);box-shadow:0 0 0 3px rgba(13,110,253,.15)}
+.rf-invalid{display:none;color:var(--rf-danger);margin-top:6px;font-size:.92rem}
+.rf-count{text-align:right;font-size:.9rem;color:var(--rf-muted);margin-top:6px}
+.rf-stars{display:inline-flex;gap:6px;user-select:none;margin-bottom:6px}
+.rf-star{font-size:24px;line-height:1;border:0;background:transparent;color:#c9ced6;cursor:pointer;padding:0 2px}
+.rf-star.is-filled{color:var(--rf-star)}
+.rf-star:focus-visible{outline:3px solid rgba(13,110,253,.35);border-radius:6px}
+.rf-actions{display:flex;gap:12px;justify-content:center;margin-top:18px}
+.rf-btn{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:transform .06s ease,background-color .15s ease,border-color .15s ease}
+.rf-btn:active{transform:translateY(1px)}
+.rf-btn-primary{background:#0d6efd;color:#fff;border-color:#0d6efd}
+.rf-btn-primary:hover{background:#0b5ed7;border-color:#0b5ed7}
+.rf-btn-secondary{background:#fff;color:#212529;border-color:#dee2e6}
+.rf-btn-secondary:hover{background:#f1f3f5}
+.rf-input.is-invalid,.rf-textarea.is-invalid{border-color:#dc3545;box-shadow:0 0 0 3px rgba(220,53,69,.1)}
+.rf-field.show-error>.rf-invalid,.rf-col.show-error>.rf-invalid{display:block}
+.rf-modal{position:fixed;inset:0;background:rgba(33,37,41,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
+.rf-modal.is-open{display:flex}
+.rf-modal__dialog{background:#fff;border-radius:14px;max-width:520px;width:100%;padding:24px 20px;box-shadow:0 12px 40px rgba(0,0,0,.18);text-align:center}
+.rf-modal__title{margin:0 0 .25rem 0;font-weight:700}
+.rf-modal__lead{margin:0 0 .5rem 0;font-weight:600}
+.rf-modal__actions{margin-top:10px;display:flex;justify-content:center}
+</style>
+
+<header id="site-header">
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container d-flex justify-content-between align-items-center">
+      <a class="navbar-brand" href="{{ path('<front>') }}">Palm Tree Paradise</a>
+
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+              aria-controls="mainNavbar" aria-expanded="false"
+              aria-label="{{ 'Toggle navigation'|t }}">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        {% if page.primary_menu %}
+          {{ page.primary_menu }}
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+</header>
+
+  <main role="main" class="review-form-main">
+    <a id="main-content" tabindex="-1"></a>
+
+    <div class="rf-container" style="max-width:860px;margin:0 auto;padding:1rem;">
+      <div class="rf-card"
+           style="background:#fff;border:1px solid #dee2e6;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.06);padding:28px;"
+           role="form" aria-labelledby="rf-title">
+
+        <h1 id="rf-title" class="rf-heading" style="font-size:28px;text-align:center;margin:0 0 .25rem 0;font-weight:700;">
+          Share Your Experience
+        </h1>
+        <p class="rf-subtitle" style="text-align:center;color:#6c757d;margin:0 0 1.25rem 0;">
+          We value your feedback and would love to hear about your stay at Palm Tree Paradise.
+        </p>
+
+          <form id="reviewForm" class="rf-form" method="post" action="{{ url('paradise_resort_review.form') }}">
+          <div class="rf-row" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+            <div class="rf-col" style="display:flex;flex-direction:column;">
+              <label for="rf-first" class="rf-label" style="font-weight:600;margin-bottom:6px;">First Name <span aria-hidden="true">*</span></label>
+              <input id="rf-first" name="first_name" class="rf-input" type="text" maxlength="50" required
+                     style="width:100%;border:1px solid #dee2e6;border-radius:10px;padding:10px 12px;background:#fff;" />
+              <div class="rf-invalid" style="display:none;color:#dc3545;margin-top:6px;">Please provide your first name.</div>
+            </div>
+
+            <div class="rf-col" style="display:flex;flex-direction:column;">
+              <label for="rf-last" class="rf-label" style="font-weight:600;margin-bottom:6px;">Last Name <span aria-hidden="true">*</span></label>
+              <input id="rf-last" name="last_name" class="rf-input" type="text" maxlength="50" required
+                     style="width:100%;border:1px solid #dee2e6;border-radius:10px;padding:10px 12px;background:#fff;" />
+              <div class="rf-invalid" style="display:none;color:#dc3545;margin-top:6px;">Please provide your last name.</div>
+            </div>
+          </div>
+
+          <div class="rf-field" style="margin-top:16px;">
+            <label for="rf-email" class="rf-label" style="font-weight:600;margin-bottom:6px;">Email Address <span aria-hidden="true">*</span></label>
+            <input id="rf-email" name="email" class="rf-input" type="email" inputmode="email" autocomplete="email" required
+                   style="width:100%;border:1px solid #dee2e6;border-radius:10px;padding:10px 12px;background:#fff;" />
+            <div class="rf-help" style="margin-top:6px;font-size:.9rem;color:#6c757d;">
+              Your email is used for verification only and will not be published.
+            </div>
+            <div class="rf-invalid" style="display:none;color:#dc3545;margin-top:6px;">Please provide a valid email address.</div>
+          </div>
+
+          <div class="rf-field" style="margin-top:16px;">
+            <span class="rf-label" style="font-weight:600;margin-bottom:6px;">Star Rating <span aria-hidden="true">*</span></span>
+
+            <div id="rf-stars" class="rf-stars" role="radiogroup" aria-label="Star rating (1 to 5)"
+                 style="display:inline-flex;gap:6px;user-select:none;margin-bottom:6px;">
+              <button type="button" class="rf-star" data-value="1" role="radio" aria-checked="false" aria-label="1 star"
+                      style="font-size:24px;line-height:1;border:0;background:transparent;color:#c9ced6;cursor:pointer;padding:0 2px;">★</button>
+              <button type="button" class="rf-star" data-value="2" role="radio" aria-checked="false" aria-label="2 stars"
+                      style="font-size:24px;line-height:1;border:0;background:transparent;color:#c9ced6;cursor:pointer;padding:0 2px;">★</button>
+              <button type="button" class="rf-star" data-value="3" role="radio" aria-checked="false" aria-label="3 stars"
+                      style="font-size:24px;line-height:1;border:0;background:transparent;color:#c9ced6;cursor:pointer;padding:0 2px;">★</button>
+              <button type="button" class="rf-star" data-value="4" role="radio" aria-checked="false" aria-label="4 stars"
+                      style="font-size:24px;line-height:1;border:0;background:transparent;color:#c9ced6;cursor:pointer;padding:0 2px;">★</button>
+              <button type="button" class="rf-star" data-value="5" role="radio" aria-checked="false" aria-label="5 stars"
+                      style="font-size:24px;line-height:1;border:0;background:transparent;color:#c9ced6;cursor:pointer;padding:0 2px;">★</button>
+            </div>
+
+            <input type="hidden" id="rf-rating" name="rating" required />
+            <div class="rf-invalid" style="display:none;color:#dc3545;margin-top:6px;">Please select a star rating.</div>
+            <div class="rf-help" style="margin-top:6px;font-size:.9rem;color:#6c757d;">
+              Click on the stars to rate your experience (5 stars = Excellent, 1 star = Poor)
+            </div>
+          </div>
+
+          <div class="rf-field" style="margin-top:16px;">
+            <label for="rf-comments" class="rf-label" style="font-weight:600;margin-bottom:6px;">Your Review <span aria-hidden="true">*</span></label>
+            <textarea id="rf-comments" name="comments" class="rf-textarea" rows="6" maxlength="1000" required
+                      placeholder="Tell us about your experience at Palm Tree Paradise..."
+                      style="width:100%;border:1px solid #dee2e6;border-radius:10px;padding:10px 12px;background:#fff;"></textarea>
+            <div class="rf-invalid" style="display:none;color:#dc3545;margin-top:6px;">Please share your review comments.</div>
+            <div class="rf-count" style="text-align:right;font-size:.9rem;color:#6c757d;margin-top:6px;">
+              <span id="rf-count">0</span>/1000 characters
+            </div>
+          </div>
+
+          <div class="rf-actions" style="display:flex;gap:12px;justify-content:center;margin-top:18px;">
+            <a class="rf-btn rf-btn-primary"
+              href="/reviews/submit"
+              style="display:inline-block;background:#0d6efd;color:#fff;border:1px solid #0d6efd;border-radius:10px;padding:10px 18px;font-weight:600;text-decoration:none;">
+              Submit Review
+            </a>
+
+            <a class="rf-btn rf-btn-secondary"
+              href="/"
+              style="display:inline-block;background:#fff;color:#212529;border:1px solid #dee2e6;border-radius:10px;padding:10px 18px;font-weight:600;text-decoration:none;">
+              Cancel
+            </a>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+    <div id="rf-modal" class="rf-modal" role="dialog" aria-modal="true" aria-labelledby="rf-modal-title" aria-hidden="true"
+         style="position:fixed;inset:0;background:rgba(33,37,41,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000;">
+      <div class="rf-modal__dialog" style="background:#fff;border-radius:14px;max-width:520px;width:100%;padding:24px 20px;box-shadow:0 12px 40px rgba(0,0,0,.18);text-align:center;">
+        <h2 id="rf-modal-title" class="rf-modal__title" style="margin:0 0 .25rem 0;font-weight:700;">Thank You!</h2>
+        <p class="rf-modal__lead" style="margin:0 0 .5rem 0;font-weight:600;">Review Submitted Successfully!</p>
+        <p>Thank you for sharing your experience with us. Our team will review your submission and publish it shortly.</p>
+        <div class="rf-modal__actions" style="margin-top:10px;display:flex;justify-content:center;">
+          <button type="button" class="rf-btn rf-btn-primary" id="rf-modal-close"
+                  style="background:#0d6efd;color:#fff;border:1px solid #0d6efd;border-radius:10px;padding:10px 18px;font-weight:600;">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  {{ page.footer }}
+</div>
+
+{# ===== Inline JS ===== #}
+<script>
+(function(){
+  'use strict';
+  function $(s,r){return (r||document).querySelector(s)};function $all(s,r){return Array.from((r||document).querySelectorAll(s))}
+  function setError(c,i,show){if(!c)return;if(show){c.classList.add('show-error');if(i)i.classList.add('is-invalid')}else{c.classList.remove('show-error');if(i)i.classList.remove('is-invalid')}}
+  function validateEmail(v){return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v)}
+  function trapFocus(m,f,l,e){if(e.key!=='Tab')return;if(e.shiftKey&&document.activeElement===f){l.focus();e.preventDefault()}else if(!e.shiftKey&&document.activeElement===l){f.focus();e.preventDefault()}}
+  document.addEventListener('DOMContentLoaded',function(){
+    var form=document.getElementById('reviewForm'); if(!form) return;
+    var first=$('#rf-first',form), last=$('#rf-last',form), email=$('#rf-email',form),
+        comments=$('#rf-comments',form), count=$('#rf-count',form),
+        ratingHidden=$('#rf-rating',form), starsWrap=$('#rf-stars',form),
+        starButtons=$all('.rf-star',form), cancelBtn=$('#rf-cancel',form),
+        modal=$('#rf-modal'), modalClose=$('#rf-modal-close');
+
+    function updateCount(){count.textContent=String(comments.value.length)}; updateCount(); comments.addEventListener('input',updateCount);
+
+    var committed=0; function paint(v){starButtons.forEach(function(btn,i){btn.style.color=(i<v)?'#f5c518':'#c9ced6';btn.classList.toggle('is-filled',i<v)})}
+    starButtons.forEach(function(btn){
+      btn.addEventListener('mouseenter',function(){paint(Number(btn.dataset.value))});
+      btn.addEventListener('mouseleave',function(){paint(committed)});
+      btn.addEventListener('click',function(){committed=Number(btn.dataset.value);ratingHidden.value=committed;starButtons.forEach(function(b){b.setAttribute('aria-checked',String(Number(b.dataset.value)===committed))});paint(committed);setError(starsWrap.parentElement,null,false)});
+      btn.addEventListener('keydown',function(e){var idx=starButtons.indexOf(btn);
+        if(e.key==='ArrowRight'||e.key==='ArrowUp'){starButtons[Math.min(idx+1,starButtons.length-1)].focus();e.preventDefault()}
+        else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){starButtons[Math.max(idx-1,0)].focus();e.preventDefault()}
+        else if(e.key===' '||e.key==='Enter'){btn.click();e.preventDefault()}
+      });
+    });
+
+    cancelBtn.addEventListener('click',function(){ if(history.length>1){history.back()} else {window.location.href='/' } });
+
+    form.addEventListener('submit',function(e){
+      e.preventDefault(); var valid=true;
+      var firstWrap=first.closest('.rf-col')||first.closest('.rf-field'); if(!first.value.trim()){setError(firstWrap,first,true);valid=false}else setError(firstWrap,first,false);
+      var lastWrap=last.closest('.rf-col')||last.closest('.rf-field'); if(!last.value.trim()){setError(lastWrap,last,true);valid=false}else setError(lastWrap,last,false);
+      var emailWrap=email.closest('.rf-field'); if(!validateEmail(email.value.trim())){setError(emailWrap,email,true);valid=false}else setError(emailWrap,email,false);
+      var ratingWrap=starsWrap.closest('.rf-field'); if(!ratingHidden.value){setError(ratingWrap,null,true);valid=false}else setError(ratingWrap,null,false);
+      var commentsWrap=comments.closest('.rf-field'); if(!comments.value.trim()){setError(commentsWrap,comments,true);valid=false}else setError(commentsWrap,comments,false);
+      if(!valid) return;
+
+      openModal(); form.reset(); committed=0; ratingHidden.value=''; paint(0); updateCount();
+    });
+
+    function openModal(){
+      modal.classList.add('is-open'); modal.style.display='flex'; modal.setAttribute('aria-hidden','false');
+      var focusables=modal.querySelectorAll('button,[href],input,textarea,[tabindex]:not([tabindex="-1"])');
+      var firstF=focusables[0]; var lastF=focusables[focusables.length-1];
+      function keyHandler(e){trapFocus(modal,firstF,lastF,e)}; modal.addEventListener('keydown',keyHandler); firstF.focus();
+      function closeOnBackdrop(e){if(e.target===modal) closeModal()}; modal.addEventListener('click',closeOnBackdrop);
+    }
+    function closeModal(){ modal.classList.remove('is-open'); modal.style.display='none'; modal.setAttribute('aria-hidden','true'); modalClose.blur(); }
+    modalClose.addEventListener('click',closeModal);
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&modal.classList.contains('is-open')) closeModal(); });
+  });
+})();
+</script>
+
+<footer class="site-footer">
+  <div class="container py-5">
+    <div class="row gy-4">
+      <!-- Left: Brand + blurb -->
+      <div class="col-12 col-lg-5">
+        <h5 class="footer-title mb-3">Palm Tree Paradise</h5>
+        <p class="footer-text mb-0">
+          Experience luxury beyond imagination at our world-class
+          resort destination.
+        </p>
+      </div>
+
+      <!-- Middle: Contact info -->
+      <div class="col-12 col-lg-4">
+        <h5 class="footer-title mb-3">Contact Info</h5>
+        <ul class="footer-contact list-unstyled m-0">
+          <li>
+            <span class="icon">
+              <!-- phone -->
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.65 1.35a1 1 0 0 1 1.23-.2l2.02 1.12a1 1 0 0 1 .47 1.2l-.55 1.64a1 1 0 0 0 .25 1.02l2.16 2.16a1 1 0 0 0 1.02.25l1.64-.55a1 1 0 0 1 1.2.47l1.12 2.02a1 1 0 0 1-.2 1.23l-.69.69a2.5 2.5 0 0 1-2.55.62c-3.03-1.01-5.8-3.77-6.82-6.81a2.5 2.5 0 0 1 .62-2.55l.68-.69Z"/></svg>
+            </span>
+            +1 (555) 123-4567
+          </li>
+          <li>
+            <span class="icon">
+              <!-- envelope -->
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v.217l-8 4.8-8-4.8V4Zm0 1.383V12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5.383l-7.555 4.533a1 1 0 0 1-1.03 0L0 5.383Z"/></svg>
+            </span>
+            info@paradiseresort.com
+          </li>
+          <li>
+            <span class="icon">
+              <!-- geo pin -->
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a5.5 5.5 0 0 0-5.5 5.5c0 3.036 3.38 6.694 4.86 8.131a1 1 0 0 0 1.28 0C10.12 12.194 13.5 8.536 13.5 5.5A5.5 5.5 0 0 0 8 0Zm0 8a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>
+            </span>
+            Paradise Island, Tropical Destination
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right: Social -->
+      <div class="col-12 col-lg-3">
+        <h5 class="footer-title mb-3">Follow Us</h5>
+        <ul class="footer-social list-inline mb-0">
+          <li class="list-inline-item"><a class="fab fa-facebook-f" href="https://www.facebook.com" aria-label="Facebook"></a></li>
+          <li class="list-inline-item"><a class="fab fa-instagram" href="https://www.instagram.com" aria-label="Instagram"></a></li>
+          <li class="list-inline-item"><a class="fab fa-twitter" href="https://www.twitter.com" aria-label="Twitter"></a></li>
+          <li class="list-inline-item"><a class="fab fa-youtube" href="https://www.youtube.com" aria-label="YouTube"></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="footer-sep my-4">
+
+    <div class="text-center small copyright">
+      © {{ "now"|date("Y") }} Palm Tree Paradise. All rights reserved.
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,7 @@
+review_submit.submit:
+  path: '/review/submit'
+  defaults:
+    _controller: '\Drupal\review_submit\Controller\ReviewSubmitController::submit'
+  requirements:
+    _access: 'TRUE'
+  methods: [POST]

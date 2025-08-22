@@ -1,0 +1,5 @@
+name: Review Submit
+type: module
+description: Handles review submission + Google reCAPTCHA verify.
+core_version_requirement: ^10
+package: Custom

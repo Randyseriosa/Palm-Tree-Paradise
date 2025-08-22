@@ -1,0 +1,68 @@
+<?php
+
+/**
+ * @file
+ * Install file for review_form.
+ */
+
+use Drupal\Core\Database\SchemaObjectExistsException;
+
+/**
+ * Implements hook_schema().
+ */
+function review_form_schema() {
+  $schema['review_form_reviews'] = [
+    'description' => 'Guest reviews for Paradise Resort.',
+    'fields' => [
+      'id' => [
+        'type' => 'serial',
+        'not null' => TRUE,
+      ],
+      'created' => [
+        'type' => 'int',
+        'not null' => TRUE,
+        'description' => 'Unix timestamp of creation.',
+      ],
+      'first_name' => ['type' => 'varchar', 'length' => 64, 'not null' => TRUE],
+      'last_name'  => ['type' => 'varchar', 'length' => 64, 'not null' => TRUE],
+      'email'      => ['type' => 'varchar', 'length' => 190, 'not null' => TRUE],
+      'rating'     => ['type' => 'int', 'size' => 'tiny', 'not null' => TRUE, 'default' => 0],
+      'comments'   => ['type' => 'text', 'not null' => TRUE],
+      'ip'         => ['type' => 'varchar', 'length' => 64, 'not null' => FALSE],
+      'user_agent' => ['type' => 'varchar', 'length' => 255, 'not null' => FALSE],
+      'status'     => ['type' => 'int', 'size' => 'tiny', 'not null' => TRUE, 'default' => 0], // 0=pending,1=approved
+    ],
+    'primary key' => ['id'],
+    'indexes' => [
+      'email' => ['email'],
+      'created' => ['created'],
+    ],
+  ];
+
+  return $schema;
+}
+
+/**
+ * Create the reviews table if missing (works after module already installed).
+ */
+function review_form_update_10001() {
+  // Reuse the hook_schema() definition as the source of truth.
+  if (!function_exists('review_form_schema')) {
+    throw new \RuntimeException('review_form_schema() not found. Ensure review_form.install is named and placed correctly.');
+  }
+  $schema_def = review_form_schema()['review_form_reviews'];
+
+  // Prefer a secondary "reviews" connection (initial_db) if you configured it,
+  // otherwise fall back to the default site DB.
+  try {
+    $conn = \Drupal\Core\Database\Database::getConnection('default', 'reviews');
+  } catch (\Exception $e) {
+    $conn = \Drupal\Core\Database\Database::getConnection();
+  }
+
+  $schema = $conn->schema();
+  if (!$schema->tableExists('review_form_reviews')) {
+    $schema->createTable('review_form_reviews', $schema_def);
+  }
+}
+

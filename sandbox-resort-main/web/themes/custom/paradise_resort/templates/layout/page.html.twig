@@ -1,0 +1,218 @@
+<header id="site-header">
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container" d-flex justify-content-between align-items-center>
+      <a class="navbar-brand" href="{{ path('<front>') }}">Palm Tree Paradise</a>
+
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+              aria-controls="mainNavbar" aria-expanded="false"
+              aria-label="{{ 'Toggle navigation'|t }}">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        {# Render the Primary menu region (we'll place the Main navigation block here) #}
+        {% if page.primary_menu %}
+          {{ page.primary_menu }}
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main role="main">
+  {% if is_front %}
+    {{ attach_library('paradise_resort/hero') }}
+
+    <header class="hero-banner" style="background-image: url('https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080');">
+      <div class="container hero-content text-center">
+        <h1 class="hero-title">Paradise Awaits</h1>
+        <p class="hero-subtitle">Experience Luxury Beyond Imagination</p>
+        <p class="hero-desc">
+          Discover an oasis of tranquility where pristine beaches meet world-class amenities.
+          Our resort offers an unforgettable escape in one of the world's most beautiful destinations.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg me-2" href="#book">Book Your Stay</a>
+          <a class="btn btn-warning btn-lg" href="#explore">Explore More</a>
+        </div>
+
+        <a href="#welcome" class="scroll-indicator" aria-label="Discover more">
+          <span class="fas fa-chevron-down chevron"></span>
+          <span>Discover More</span>
+        </a>
+      </div>
+    </header>
+
+<!-- Main Content -->
+<main class="main-container">
+  <div id="welcome" class="container section-padding">
+    <div class="row">
+      <div class="col-lg-8 mx-auto text-center">
+        <h2>Welcome to Palm Tree Paradise</h2>
+        <p class="lead">Where every moment becomes a cherished memory</p>
+        <p>
+          Nestled along pristine coastlines, Palm Tree Paradise offers an unparalleled luxury experience. 
+          From our elegantly appointed suites to our world-class spa and dining venues, 
+          every detail has been crafted to exceed your expectations.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <section class="bg-light section-padding">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <i class="fas fa-spa fa-3x text-gold mb-3"></i>
+              <h5 class="card-title">World-Class Spa</h5>
+              <p class="card-text">Rejuvenate your body and soul with our signature treatments and wellness programs.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <i class="fas fa-utensils fa-3x text-gold mb-3"></i>
+              <h5 class="card-title">Gourmet Dining</h5>
+              <p class="card-text">Savor exquisite cuisine crafted by our award-winning chefs using the finest local ingredients.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <i class="fas fa-water fa-3x text-gold mb-3"></i>
+              <h5 class="card-title">Private Beach</h5>
+              <p class="card-text">Enjoy exclusive access to our pristine private beach with crystal-clear waters.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 mx-auto text-center mb-5">
+          <h2>What Our Guests Say</h2>
+          <p class="lead">Read authentic reviews from our valued guests</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <div class="review-card">
+            <div class="review-header">
+              <div class="reviewer-info">
+                <div class="reviewer-avatar">JS</div>
+                <div class="reviewer-details">
+                  <h4>John Smith</h4>
+                  <div class="review-date">December 15, 2024</div>
+                </div>
+              </div>
+              <div class="star-rating">★★★★★</div>
+            </div>
+            <div class="review-comment">
+              Absolutely incredible experience! The staff went above and beyond to make our honeymoon unforgettable. 
+              The oceanview suite was breathtaking and the spa treatments were divine.
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 mb-4">
+          <div class="review-card">
+            <div class="review-header">
+              <div class="reviewer-info">
+                <div class="reviewer-avatar">MJ</div>
+                <div class="reviewer-details">
+                  <h4>Maria Johnson</h4>
+                  <div class="review-date">December 10, 2024</div>
+                </div>
+              </div>
+              <div class="star-rating">★★★★★</div>
+            </div>
+            <div class="review-comment">
+              Palm Tree Paradise exceeded all expectations. The attention to detail, exceptional service, and stunning location 
+              made this the perfect family vacation. We'll definitely be back!
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center">
+        <a href="{{ path('entity.node.canonical', {'node': 15}) }}" class="btn btn-primary">View All Reviews</a>
+      </div>
+    </div>
+  </section>
+</main>
+  {% endif %}
+</main>
+
+
+{# --- FOOTER (sticky-friendly) --- #}
+<footer class="site-footer">
+  <div class="container py-5">
+    <div class="row gy-4">
+      <!-- Left: Brand + blurb -->
+      <div class="col-12 col-lg-5">
+        <h5 class="footer-title mb-3">Palm Tree Paradise</h5>
+        <p class="footer-text mb-0">
+          Experience luxury beyond imagination at our world-class
+          resort destination.
+        </p>
+      </div>
+
+      <!-- Middle: Contact info -->
+      <div class="col-12 col-lg-4">
+        <h5 class="footer-title mb-3">Contact Info</h5>
+        <ul class="footer-contact list-unstyled m-0">
+          <li>
+            <span class="icon">
+              <!-- phone -->
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.65 1.35a1 1 0 0 1 1.23-.2l2.02 1.12a1 1 0 0 1 .47 1.2l-.55 1.64a1 1 0 0 0 .25 1.02l2.16 2.16a1 1 0 0 0 1.02.25l1.64-.55a1 1 0 0 1 1.2.47l1.12 2.02a1 1 0 0 1-.2 1.23l-.69.69a2.5 2.5 0 0 1-2.55.62c-3.03-1.01-5.8-3.77-6.82-6.81a2.5 2.5 0 0 1 .62-2.55l.68-.69Z"/></svg>
+            </span>
+            +1 (555) 123-4567
+          </li>
+          <li>
+            <span class="icon">
+              <!-- envelope -->
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v.217l-8 4.8-8-4.8V4Zm0 1.383V12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5.383l-7.555 4.533a1 1 0 0 1-1.03 0L0 5.383Z"/></svg>
+            </span>
+            info@paradiseresort.com
+          </li>
+          <li>
+            <span class="icon">
+              <!-- geo pin -->
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a5.5 5.5 0 0 0-5.5 5.5c0 3.036 3.38 6.694 4.86 8.131a1 1 0 0 0 1.28 0C10.12 12.194 13.5 8.536 13.5 5.5A5.5 5.5 0 0 0 8 0Zm0 8a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>
+            </span>
+            Paradise Island, Tropical Destination
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right: Social -->
+      <div class="col-12 col-lg-3">
+        <h5 class="footer-title mb-3">Follow Us</h5>
+        <ul class="footer-social list-inline mb-0">
+          <li class="list-inline-item"><a class="fab fa-facebook-f" href="https://www.facebook.com" aria-label="Facebook"></a></li>
+          <li class="list-inline-item"><a class="fab fa-instagram" href="https://www.instagram.com" aria-label="Instagram"></a></li>
+          <li class="list-inline-item"><a class="fab fa-twitter" href="https://www.twitter.com" aria-label="Twitter"></a></li>
+          <li class="list-inline-item"><a class="fab fa-youtube" href="https://www.youtube.com" aria-label="YouTube"></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="footer-sep my-4">
+
+    <div class="text-center small copyright">
+      © {{ "now"|date("Y") }} Palm Tree Paradise. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+
+

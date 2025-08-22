@@ -290,7 +290,7 @@ $settings['config_sync_directory'] = '../config/sync';
  *   $settings['hash_salt'] = file_get_contents('/home/example/salt.txt');
  * @endcode
  */
-$settings['hash_salt'] = '';
+$settings['hash_salt'] = '96S3axz2diD4QcKbrwWIqD0ntCC2i-TPPiD0nUfEfYsS-KDY-oTTQO-S_IS34taI5Nz1MKOF7A';
 
 /**
  * Deployment identifier.
@@ -778,3 +778,19 @@ if (file_exists(__DIR__ . '/settings.ddev.php') && getenv('IS_DDEV_PROJECT') == 
 if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
   include $app_root . '/' . $site_path . '/settings.local.php';
 }
+$databases['default']['default'] = array (
+  'database' => 'initial_db',
+  'username' => 'root',
+  'password' => '1435',
+  'prefix' => '',
+  'host' => 'localhost',
+  'port' => '3306',
+  'isolation_level' => 'READ COMMITTED',
+  'driver' => 'mysql',
+  'namespace' => 'Drupal\\mysql\\Driver\\Database\\mysql',
+  'autoload' => 'core/modules/mysql\\src\\Driver\\Database\\mysql\\',
+);
+
+$settings['resort_recaptcha_site_key'] = '6LcLcq0rAAAAANl3KNgANoa2BJdVod0X1NGIMSx5';
+$settings['resort_recaptcha_secret']   = '6LcLcq0rAAAAANOVslzKvyqwQsbqKscVRFvtLwLP';
+

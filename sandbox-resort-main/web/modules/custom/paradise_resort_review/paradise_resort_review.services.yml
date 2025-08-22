@@ -1,0 +1,4 @@
+services:
+  paradise_resort_review.recaptcha_service:
+    class: Drupal\paradise_resort_review\Service\RecaptchaService
+    arguments: ['@config.factory', '@http_client', '@logger.factory']

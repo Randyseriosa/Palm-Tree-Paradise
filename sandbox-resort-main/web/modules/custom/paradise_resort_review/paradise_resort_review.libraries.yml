@@ -1,0 +1,9 @@
+review-form:
+  css:
+    theme:
+      css/review-form.css: {}
+  js:
+    js/review-form.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal

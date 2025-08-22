@@ -1,0 +1,148 @@
+/* ============================
+   Hero Banner (Consolidated)
+   ============================ */
+
+/* Easily change the hero background image here */
+:root {
+  --navbar-height: 72px; /* desktop */
+  --hero-bg: url('https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080');
+}
+
+/* Hero Banner Styles - Four Seasons Inspired */
+.hero-banner {
+  position: relative;
+
+  /* Fill viewport but respect fixed navbar */
+  height: 100vh;
+  min-height: calc(100vh - var(--navbar-height));
+  padding-top: var(--navbar-height);
+
+  /* Background image */
+  background-image: var(--hero-bg);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Readability overlay */
+.hero-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, rgba(26, 75, 107, 0.7), rgba(26, 75, 107, 0.3));
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+  max-width: 800px;
+  padding: 0 20px;
+}
+
+.hero-title {
+  font-size: 4rem;
+  font-weight: 300;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  animation: fadeInUp 1s ease-out;
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  font-weight: 300;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+  animation: fadeInUp 1s ease-out 0.3s both;
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 3rem;
+  opacity: 0.8;
+  animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+.hero-cta { animation: fadeInUp 1s ease-out 0.9s both; }
+
+.hero-cta .btn {
+  margin: 0 10px 10px 0;
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: -210px; /* adjust to position below hero */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  color: #fff;
+  text-align: center;
+  opacity: 0.8;
+  animation: bounce 2s infinite;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+  text-decoration: none;   /* remove underline */
+}
+.scroll-indicator:hover { opacity: 1; }
+.scroll-indicator .chevron {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 10px;
+}
+/* Label size */
+.scroll-indicator span:last-child {
+  font-size: 1.2rem;       /* larger "Discover More" */
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  display: block;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+  40% { transform: translateX(-50%) translateY(-10px); }
+  60% { transform: translateX(-50%) translateY(-5px); }
+}
+
+/* Make anchor jumps land below the fixed navbar */
+[id] { scroll-margin-top: var(--navbar-height); }
+
+/* Smooth scroll for in-page links */
+html { scroll-behavior: smooth; }
+
+/* Responsive */
+@media (max-width: 991.98px) {
+  :root { --navbar-height: 66px; } /* slightly shorter on mobile */
+}
+@media (max-width: 768px) {
+  .hero-banner {
+    height: 80vh;
+    min-height: calc(80vh - var(--navbar-height));
+    background-attachment: scroll; /* better perf on mobile */
+  }
+  .hero-title   { font-size: 2.5rem; }
+  .hero-subtitle{ font-size: 1.2rem; }
+  .hero-description { font-size: 1rem; }
+  .hero-cta .btn {
+    display: block;
+    margin: 10px auto;
+    width: 200px;
+  }
+}

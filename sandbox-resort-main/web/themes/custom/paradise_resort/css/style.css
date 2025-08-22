@@ -1,0 +1,374 @@
+/* Resort Theme - Global Styles */
+
+:root {
+  --primary-color: #1a4b6b;
+  --secondary-color: #d4af37;
+  --accent-color: #f8f9fa;
+  --text-dark: #2c3e50;
+  --text-light: #6c757d;
+  --white: #ffffff;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --border-radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background-color: var(--white);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  padding: 12px 24px;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #144055;
+  border-color: #144055;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.btn-secondary {
+  background-color: var(--secondary-color);
+  border-color: var(--secondary-color);
+  color: var(--white);
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  padding: 12px 24px;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background-color: #b8941f;
+  border-color: #b8941f;
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.card {
+  border: none;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.navbar {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-brand {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-color) !important;
+}
+
+.navbar-nav .nav-link {
+  color: var(--text-dark) !important;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: var(--primary-color) !important;
+}
+
+.navbar-nav .nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 50%;
+  background-color: var(--primary-color);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after {
+  width: 100%;
+}
+
+/* Utility Classes */
+.text-gold {
+  color: var(--secondary-color);
+}
+
+.bg-primary-dark {
+  background-color: var(--primary-color);
+}
+
+.section-padding {
+  padding: 80px 0;
+}
+
+.social-links a {
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+  color: var(--secondary-color) !important;
+  transform: translateY(-2px);
+}
+
+/* Form Styles */
+.form-control {
+  border: 2px solid #e0e0e0;
+  border-radius: var(--border-radius);
+  padding: 12px;
+  transition: border-color 0.3s ease;
+  font-size: 1rem;
+}
+
+.form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(26, 75, 107, 0.1);
+  outline: none;
+}
+
+.form-control.is-invalid {
+  border-color: #dc3545;
+}
+
+.form-control.is-valid {
+  border-color: #28a745;
+}
+
+.invalid-feedback {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: #dc3545;
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 40px 0;
+  }
+  
+  h1 {
+    font-size: 2rem;
+  }
+  
+  h2 {
+    font-size: 1.5rem;
+  }
+  
+  .navbar-brand {
+    font-size: 1.5rem;
+  }
+}
+
+/* --- NAVBAR: desktop alignment + mobile collapse --- */
+
+/* Brand: keep on one line */
+.navbar-brand { white-space: nowrap; }
+
+/* Desktop/layout rules apply only from lg (≥992px) upward */
+@media (min-width: 992px) {
+  /* Make the collapse area a flex row that fills the bar */
+  .navbar .collapse.navbar-collapse {
+    display: flex;            /* don't set this on mobile! */
+    width: 100%;
+    align-items: center;
+  }
+
+  /* Push menu region to the right */
+  .navbar .region-primary-menu {
+    margin-left: auto;
+  }
+
+  /* Make Drupal's <ul class="menu"> look like .navbar-nav */
+  .region-primary-menu ul.menu {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .region-primary-menu ul.menu > li > a {
+    text-decoration: none;
+    font-weight: 500;
+    padding: .5rem 0;
+    transition: color .2s ease, border-color .2s ease;
+  }
+
+  /* Hover/active underline */
+  .region-primary-menu ul.menu > li > a:hover,
+  .region-primary-menu ul.menu > li > a.is-active {
+    border-bottom: 2px solid currentColor;
+  }
+}
+
+/* Mobile/tablet (<992px): let Bootstrap hide/show via .collapse/.show */
+@media (max-width: 991.98px) {
+  /* When opened, make the collapsed menu full width and stacked */
+  .navbar .collapse.navbar-collapse.show {
+    width: 100%;
+  }
+
+  .region-primary-menu ul.menu {
+    display: block;           /* stack items vertically */
+    margin: 0;
+    padding: .5rem 0;
+    list-style: none;
+  }
+
+  .region-primary-menu ul.menu > li {
+    margin: .25rem 0;
+  }
+
+  .region-primary-menu ul.menu > li > a {
+    display: block;
+    text-decoration: none;
+    font-weight: 500;
+    padding: .5rem 0;
+  }
+}
+
+/* Optional: tidy the hamburger button */
+.navbar-toggler { border: 0; outline: none; }
+
+
+
+/* Loading Animation */
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255,255,255,.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* --- STICKY FOOTER LAYOUT --- */
+html, body { height: 100%; }
+body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+/* Your main content grows; footer sits at bottom */
+main[role="main"] { flex: 1 0 auto; }
+.site-footer { margin-top: auto; }
+
+/* Offset for fixed-top navbar (adjust height if needed) */
+:root { --navbar-height: 72px; }
+body { padding-top: var(--navbar-height); }
+@media (max-width: 991.98px) {
+  :root { --navbar-height: 66px; }
+}
+
+/* --- FOOTER THEME --- */
+.site-footer {
+  background: #244a63;            /* deep blue to match your screenshot */
+  color: #e8f1f7;
+}
+
+.site-footer a { color: #e8f1f7; text-decoration: none; }
+.site-footer a:hover { color: #ffffff; }
+
+.footer-title {
+  font-weight: 700;
+  color: #e8f1f7;
+}
+
+.footer-text { color: rgba(255,255,255,.9); }
+
+/* Contact list with small inline icons */
+.footer-contact li {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin: .4rem 0;
+  color: rgba(255,255,255,.9);
+}
+.footer-contact .icon {
+  display: inline-flex;
+  width: 24px; height: 24px;
+  align-items: center; justify-content: center;
+  color: #e8f1f7;
+  opacity: .9;
+}
+
+/* Social round buttons */
+.footer-social .social-btn {
+  display: inline-flex;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  align-items: center; justify-content: center;
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.footer-social .social-btn:hover {
+  background: rgba(255,255,255,.2);
+}
+
+/* Divider + copyright tone */
+.footer-sep { border-color: rgba(255,255,255,.25) !important; opacity: 1; }
+.site-footer .copyright { color: rgba(255,255,255,.75); }
+
+/* Comfortable spacing on wide screens */
+@media (min-width: 992px) {
+  .site-footer .container { padding-top: 3rem; padding-bottom: 3rem; }
+}
+
+/* Reviews test styles */
+#helloBtn { transition: 0.25s ease; }
+#helloBtn:hover { transform: scale(1.06); }
+#output { font-size: 1.1rem; }
+

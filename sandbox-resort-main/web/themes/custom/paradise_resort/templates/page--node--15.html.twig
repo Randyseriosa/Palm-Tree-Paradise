@@ -1,0 +1,235 @@
+{# Attach our CSS/JS library #}
+{{ attach_library('paradise_resort/reviews') }}
+{{ attach_library('paradise_resort/review_form') }}
+
+<header id="site-header">
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container d-flex justify-content-between align-items-center">
+      <a class="navbar-brand" href="{{ path('<front>') }}">Palm Tree Paradise</a>
+
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+              aria-controls="mainNavbar" aria-expanded="false"
+              aria-label="{{ 'Toggle navigation'|t }}">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        {% if page.primary_menu %}
+          {{ page.primary_menu }}
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main role="main">
+  <section class="reviews-hero py-5 bg-light">
+    <div class="container text-center">
+<h1 class="display-5 fw-bold reviews-title mb-3">Guest Reviews</h1>
+      <p class="lead text-muted mb-4">
+        Read what our guests have to say about their experience at Palm Tree Paradise
+      </p>
+
+      <div class="row g-4 justify-content-center reviews-stats">
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <div class="h1 fw-bold mb-1">4.8</div>
+            <div class="text-uppercase small text-muted">Average Rating</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <div class="h1 fw-bold mb-1">1,247</div>
+            <div class="text-uppercase small text-muted">Total Reviews</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <div class="h1 fw-bold mb-1">96%</div>
+            <div class="text-uppercase small text-muted">Recommend</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# === Reviews Grid =================================== #}
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4" id="reviews-grid">
+        {# Repeat a card per review. You can replace these with a View loop later. #}
+
+        {# Card 1 #}
+        <div class="col-12 col-md-6 col-xl-4 review-item">
+          <article class="card review-card shadow-sm h-100 border-0">
+            <div class="card-body p-4 position-relative">
+              <span class="review-accent"></span>
+
+              <div class="d-flex align-items-center mb-3">
+                <div class="avatar-initials me-3">JS</div>
+                <div>
+                  <div class="fw-semibold">John Smith</div>
+                  <div class="text-muted small">December 15, 2024</div>
+                </div>
+                <div class="ms-auto text-warning small" aria-label="5 out of 5 stars">
+                  ★★★★★
+                </div>
+              </div>
+
+              <p class="display-6 lh-1 text-gold mb-2">“</p>
+              <p class="review-text mb-0">
+                Absolutely incredible experience! The staff went above and beyond to make our honeymoon unforgettable.
+                The oceanview suite was breathtaking and the spa treatments were divine. Every detail was perfect from
+                check-in to check-out.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        {# Card 2 #}
+        <div class="col-12 col-md-6 col-xl-4 review-item">
+          <article class="card review-card shadow-sm h-100 border-0">
+            <div class="card-body p-4 position-relative">
+              <span class="review-accent"></span>
+
+              <div class="d-flex align-items-center mb-3">
+                <div class="avatar-initials me-3">MJ</div>
+                <div>
+                  <div class="fw-semibold">Maria Johnson</div>
+                  <div class="text-muted small">December 10, 2024</div>
+                </div>
+                <div class="ms-auto text-warning small" aria-label="5 out of 5 stars">
+                  ★★★★★
+                </div>
+              </div>
+
+              <p class="display-6 lh-1 text-gold mb-2">“</p>
+              <p class="review-text mb-0">
+                Palm Tree Paradise exceeded all expectations. The attention to detail, exceptional service,
+                and stunning location made this the perfect family vacation. The kids loved the pool area
+                and we enjoyed the fine dining restaurants.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        {# Card 3 #}
+        <div class="col-12 col-md-6 col-xl-4 review-item">
+          <article class="card review-card shadow-sm h-100 border-0">
+            <div class="card-body p-4 position-relative">
+              <span class="review-accent"></span>
+
+              <div class="d-flex align-items-center mb-3">
+                <div class="avatar-initials me-3">DW</div>
+                <div>
+                  <div class="fw-semibold">David Wilson</div>
+                  <div class="text-muted small">December 8, 2024</div>
+                </div>
+                <div class="ms-auto text-warning small" aria-label="5 out of 5 stars">
+                  ★★★★★
+                </div>
+              </div>
+
+              <p class="display-6 lh-1 text-gold mb-2">“</p>
+              <p class="review-text mb-0">
+                Outstanding resort with world-class amenities. The private beach is pristine, the golf course is
+                challenging, and the concierge service is impeccable. This is luxury hospitality at its finest.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        {# ...add more items as needed... #}
+      </div>
+
+      <div class="text-center mt-4">
+        <button class="btn btn-primary px-4" id="load-more-reviews" type="button">
+          Load More Reviews
+        </button>
+      </div>
+    </div>
+  </section>
+
+  {# === Share Your Experience ========================== #}
+  <section class="py-5">
+    <div class="container">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-5 text-center">
+          <h2 class="fw-bold reviews-title mb-3">Share Your Experience</h2>
+          <p class="text-muted mb-4">
+            We'd love to hear about your stay at Palm Tree Paradise. Your feedback helps us continue to provide exceptional service.
+          </p>
+          <a href="{{ path('entity.node.canonical', {'node': 17}) }}" class="btn btn-primary btn-lg">
+  Write a Review
+</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# Keep this if you still want the actual node body/content rendered somewhere #}
+  {{ page.content }}
+</main>
+
+{# --- FOOTER (sticky-friendly) --- #}
+<footer class="site-footer">
+  <div class="container py-5">
+    <div class="row gy-4">
+      <!-- Left: Brand + blurb -->
+      <div class="col-12 col-lg-5">
+        <h5 class="footer-title mb-3">Palm Tree Paradise</h5>
+        <p class="footer-text mb-0">
+          Experience luxury beyond imagination at our world-class
+          resort destination.
+        </p>
+      </div>
+
+      <!-- Middle: Contact info -->
+      <div class="col-12 col-lg-4">
+        <h5 class="footer-title mb-3">Contact Info</h5>
+        <ul class="footer-contact list-unstyled m-0">
+          <li>
+            <span class="icon">
+              <!-- phone -->
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.65 1.35a1 1 0 0 1 1.23-.2l2.02 1.12a1 1 0 0 1 .47 1.2l-.55 1.64a1 1 0 0 0 .25 1.02l2.16 2.16a1 1 0 0 0 1.02.25l1.64-.55a1 1 0 0 1 1.2.47l1.12 2.02a1 1 0 0 1-.2 1.23l-.69.69a2.5 2.5 0 0 1-2.55.62c-3.03-1.01-5.8-3.77-6.82-6.81a2.5 2.5 0 0 1 .62-2.55l.68-.69Z"/></svg>
+            </span>
+            +1 (555) 123-4567
+          </li>
+          <li>
+            <span class="icon">
+              <!-- envelope -->
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v.217l-8 4.8-8-4.8V4Zm0 1.383V12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5.383l-7.555 4.533a1 1 0 0 1-1.03 0L0 5.383Z"/></svg>
+            </span>
+            info@paradiseresort.com
+          </li>
+          <li>
+            <span class="icon">
+              <!-- geo pin -->
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a5.5 5.5 0 0 0-5.5 5.5c0 3.036 3.38 6.694 4.86 8.131a1 1 0 0 0 1.28 0C10.12 12.194 13.5 8.536 13.5 5.5A5.5 5.5 0 0 0 8 0Zm0 8a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>
+            </span>
+            Paradise Island, Tropical Destination
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right: Social -->
+      <div class="col-12 col-lg-3">
+        <h5 class="footer-title mb-3">Follow Us</h5>
+        <ul class="footer-social list-inline mb-0">
+          <li class="list-inline-item"><a class="fab fa-facebook-f" href="https://www.facebook.com" aria-label="Facebook"></a></li>
+          <li class="list-inline-item"><a class="fab fa-instagram" href="https://www.instagram.com" aria-label="Instagram"></a></li>
+          <li class="list-inline-item"><a class="fab fa-twitter" href="https://www.twitter.com" aria-label="Twitter"></a></li>
+          <li class="list-inline-item"><a class="fab fa-youtube" href="https://www.youtube.com" aria-label="YouTube"></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="footer-sep my-4">
+
+    <div class="text-center small copyright">
+      © {{ "now"|date("Y") }} Palm Tree Paradise. All rights reserved.
+    </div>
+  </div>
+</footer>
+

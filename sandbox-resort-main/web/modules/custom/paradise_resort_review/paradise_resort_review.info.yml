@@ -1,0 +1,7 @@
+name: 'Paradise Resort Review'
+type: module
+description: 'Review form for Paradise Resort'
+core_version_requirement: ^10
+dependencies:
+  - drupal:system
+package: Custom

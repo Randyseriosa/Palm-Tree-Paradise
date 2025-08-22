@@ -1,0 +1,8 @@
+paradise_resort_review.form:
+  path: '/reviews/submit'
+  defaults:
+    _form: '\Drupal\paradise_resort_review\Form\ReviewForm'
+    _title: 'Submit Review'
+  requirements:
+    _permission: 'access content'
+  methods: [GET, POST]

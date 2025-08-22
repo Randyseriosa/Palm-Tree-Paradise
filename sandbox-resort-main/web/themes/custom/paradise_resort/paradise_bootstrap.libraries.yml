@@ -1,0 +1,52 @@
+global:
+  css:
+    theme:
+      css/style.css: {}
+      css/hero-banner.css: {}   # kept here so it’s ready for Phase 3
+      https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css: { type: external }
+      
+  js:
+    js/resort-theme.js: {}      # adds scroll/active link behavior
+    js/hero-banner.js: {}       # ready for Phase 3
+    js/review-form.js: {}       # ready for Phase 4
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/jquery
+    - core/once
+
+    # Load ONLY on the front page (via attach_library in page--front.html.twig)
+hero:
+  css:
+    theme:
+      css/hero-banner.css: {}
+  js:
+    js/hero-banner.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+reviews:
+  css:
+    theme:
+      css/reviews.css: {}
+  js:
+    js/reviews.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+
+review-form:
+  version: 1.x
+  css:
+    theme:
+      assets/css/review-form.css: {}
+  js:
+    assets/js/review-form.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
+    - core/drupal.ajax
+
+
+
