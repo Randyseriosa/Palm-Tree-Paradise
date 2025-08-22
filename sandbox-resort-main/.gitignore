@@ -1,0 +1,67 @@
+# Ignore paths that contain user-generated content.
+web/files
+web/sites/*/files
+web/sites/*/private
+settings.local.php
+
+# ** Only works in OSs that support newer versions of fnmatch (Bash 4+)
+/web/sites/default/**/files
+/web/sites/default/**/private
+
+# Acquia files #
+############
+acquia-files
+
+# Packages #
+############
+*.7z
+*.dmg
+*.gz
+*.bz2
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+*.tgz
+
+# Logs and databases #
+######################
+*.log
+*.sql
+!sanitize.sql
+!db/*.sql.gz
+!db/*.sql
+
+# OS generated files #
+######################
+.DS_Store*
+ehthumbs.db
+Thumbs.db
+
+#Icon
+._*
+
+# Vim generated files #
+######################
+*.un~
+
+# SASS #
+##########
+.sass-cache
+
+# PHPStorm #
+############
+.idea
+
+# Sublime #
+###########
+*.sublime-project
+*.sublime-workspace
+
+# Git and generated patch files #
+#################################
+*.orig
+
+# DDEV
+.ddev/config.yaml
